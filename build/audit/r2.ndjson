@@ -1,0 +1,7 @@
+{"op":"read:field","table":"DevTime","detail":true}
+{"op":"read:tableOccurrence","filter":{"name":"DevTime*"},"detail":true}
+{"op":"read:externalDataSource","detail":true}
+{"op":"read:script","flatten":true,"filter":{"name":"*Dev Time*"}}
+{"op":"read:script","flatten":true,"filter":{"name":"*Audit*"}}
+{"op":"read:script","name":"Open File","detail":true}
+{"op":"read:layout","flatten":true}

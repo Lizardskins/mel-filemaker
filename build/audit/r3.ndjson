@@ -1,0 +1,8 @@
+{"op":"read:script","name":"Open File"}
+{"op":"read:script","name":"Start Dev Time"}
+{"op":"read:script","name":"Dev Time Heartbeat"}
+{"op":"read:script","name":"Dev Time Note"}
+{"op":"read:layout","name":"DevTimeBlank","detail":true}
+{"op":"read:layout","name":"TicketAPI"}
+{"op":"read:privilegeSet","detail":true}
+{"op":"read:layout","name":"Dev Time Note","detail":true}

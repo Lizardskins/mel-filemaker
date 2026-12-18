@@ -1,0 +1,8 @@
+{"op":"create:table","name":"ZZ_ADK_Test"}
+{"op":"create:field","table":"ZZ_ADK_Test","name":"Note","type":"text","comment":"Created by ADK test"}
+{"op":"create:field","table":"ZZ_ADK_Test","name":"Title","type":"text"}
+{"op":"create:field","table":"ZZ_ADK_Test","name":"Status","type":"text"}
+{"op":"create:field","table":"ZZ_ADK_Test","name":"Priority","type":"number"}
+{"op":"create:field","table":"ZZ_ADK_Test","name":"Due Date","type":"date"}
+{"op":"create:field","table":"ZZ_ADK_Test","name":"Owner","type":"text"}
+{"op":"create:field","table":"ZZ_ADK_Test","name":"Ref.Code","type":"text","comment":"Field name deliberately contains a period, to test Audit End JSON paths"}

@@ -1,5 +1,18 @@
 {
 	"version": 1,
-	"files": {},
+	"files": {
+		"MEL2": {
+			"target": "fmnet://localhost/MEL2",
+			"username": "AIAgent"
+		},
+		"MEL2-Dev": {
+			"target": "fmnet://fm.coyotedev.com/MEL2-Dev",
+			"credentialsFrom": "MEL2"
+		},
+		"MEL2-Live": {
+			"target": "fmnet://fm.coyotedev.com/MEL2",
+			"username": "AIAgentLive"
+		}
+	},
 	"apps": {}
 }

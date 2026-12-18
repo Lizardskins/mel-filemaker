@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:13px -apple-system,Helvetica,sans-serif;background:#f4f5f7;color:#0b0b0b;padding:12px;height:100vh;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:#fff;border:1px solid #e3e5e8;border-radius:10px;padding:12px 14px}
+.tile{cursor:pointer}
+.tile:hover,.row:hover,.col:hover{background:#eef4fd}
+.tile .k{color:#52514e;font-size:12px}
+.tile .v{font-size:30px;font-weight:600;line-height:1.25}
+.tile .s{color:#6b6a66;font-size:11px}
+.bad{color:#d03b3b;font-weight:600}
+h2{font-size:13px;font-weight:600;margin-bottom:8px}
+h2 span{font-weight:400;color:#6b6a66;margin-left:8px;font-size:11px}
+.months{flex:1;min-height:190px;display:flex;flex-direction:column}
+.cols{flex:1;display:flex;align-items:stretch;gap:6px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;border-radius:6px}
+.col .area{flex:1;width:100%;position:relative;border-bottom:1px solid #c9c8c3}
+.col .fill{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.col .n{font-size:11px;color:#52514e;margin-bottom:3px}
+.col .b{flex-shrink:0;width:60%;max-width:36px;background:#2a78d6;border-radius:4px 4px 0 0}
+.col .m{font-size:11px;color:#6b6a66;padding-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:grid;grid-template-columns:170px 1fr 34px;align-items:center;gap:8px;height:20px;cursor:pointer;border-radius:4px}
+.row .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.row .b{height:10px;background:#2a78d6;border-radius:0 4px 4px 0}
+.row .n{font-size:11px;color:#52514e;text-align:right}
+</style></head><body>
+<div class='tiles' id='tiles'></div>
+<div class='card months'><h2>Active tickets coming due<span>next 12 months, click a month to open them</span></h2><div class='cols' id='cols'></div></div>
+<div class='two'>
+<div class='card'><h2>Past due by consultant<span>click to open</span></h2><div id='who'></div></div>
+<div class='card'><h2>Facilities with the most past due<span>top 8</span></h2><div id='where'></div></div>
+</div>
+<script>
+var D=__DATA__;
+function rows(t){return t&&t!=='?'?t.split('\r').map(function(r){return r.split('\t');}):[];}
+function el(p,c,t){var e=document.createElement('div');if(c)e.className=c;if(t!==undefined)e.textContent=t;p.appendChild(e);return e;}
+function fmt(n){return Number(n).toLocaleString('en-US');}
+function go(o){if(window.FileMaker){FileMaker.PerformScript('ZZ_ADK_DashDrill',JSON.stringify(o));}}
+function sum(a){return a.reduce(function(s,r){return s+Number(r[1]);},0);}
+var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var st={};rows(D.status).forEach(function(r){st[r[0]]=Number(r[1]);});
+var late=rows(D.who),lateTotal=sum(late),unLate=0;
+late.forEach(function(r){if(r[0]==='Unassigned')unLate=Number(r[1]);});
+var oldest=String(D.oldest);
+function tile(k,v,s,kind,bad){var t=el(document.getElementById('tiles'),'card tile');el(t,'k',k);el(t,'v'+(bad?' bad':''),fmt(v));el(t,'s',s);t.onclick=function(){go({kind:kind});};}
+tile('Active tickets',st.Active||0,fmt(st['New']||0)+' more marked New','active');
+tile('⚠ Past due',lateTotal,'oldest due '+M[Number(oldest.slice(5,7))-1]+' '+oldest.slice(0,4),'overdue',true);
+tile('Unassigned',Number(D.unassigned)||0,fmt(unLate)+' of them past due','unassigned');
+tile('Waiting for review',st.Review||0,'ready to be checked','review');
+var due={};rows(D.due).forEach(function(r){var k=r[0].slice(0,7);due[k]=(due[k]||0)+Number(r[1]);});
+var y=Number(D.today.slice(0,4)),m=Number(D.today.slice(5,7)),list=[];
+for(var i=0;i<12;i++){var yy=y+Math.floor((m-1+i)/12),mm=(m-1+i)%12+1,p=(mm<10?'0':'')+mm,key=yy+'-'+p;list.push({key:key,y:yy,m:mm,n:due[key]||0,first:i===0?D.today:key+'-01',last:key+'-'+new Date(yy,mm,0).getDate()});}
+var peak=Math.max.apply(null,list.map(function(x){return x.n;}).concat([1]));
+list.forEach(function(x){var c=el(document.getElementById('cols'),'col');var a=el(el(c,'area'),'fill');el(a,'n',fmt(x.n));var b=el(a,'b');b.setAttribute('data-r',x.n/peak);el(c,'m',M[x.m-1]+(x.m===1?' '+x.y:''));c.title=M[x.m-1]+' '+x.y+': '+x.n+' tickets due';c.onclick=function(){go({kind:'month',from:x.first,to:x.last});};});
+function size(){var c=document.getElementById('cols'),h=Math.max(c.clientHeight-46,40);Array.prototype.forEach.call(c.querySelectorAll('.b'),function(b){b.style.height=Math.round(b.getAttribute('data-r')*h)+'px';});}
+function bars(id,data,kind,limit){data.sort(function(a,b){return b[1]-a[1];});var d=data.slice(0,limit),mx=d.length?Number(d[0][1]):1;d.forEach(function(r){var w=el(document.getElementById(id),'row');el(w,'l',r[0]||'(blank)');var t=el(w);var b=el(t,'b');b.style.width=Math.max(Number(r[1])/mx*100,2)+'%';el(w,'n',fmt(r[1]));w.title=(r[0]||'(blank)')+': '+r[1]+' past due';w.onclick=function(){go({kind:kind,name:r[0]});};});}
+bars('who',late,'consultant',10);
+bars('where',rows(D.where),'facility',8);
+size();setTimeout(size,200);window.onresize=size;
+</script></body></html>

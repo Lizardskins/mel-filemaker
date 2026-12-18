@@ -13,3 +13,20 @@ node_modules
 
 # fm ops scratch
 ops/
+
+# Never commit: FileMaker files, backups, screenshots, secrets
+*.fmp12
+*.fmp12.*
+*.fbk
+*.png
+*.jpg
+*.jpeg
+*.heic
+*.pem
+*.key
+.claude/settings.local.json
+__pycache__/
+*.pyc
+
+# Raw dumps of reads from the database (may hold real customer data)
+*.out

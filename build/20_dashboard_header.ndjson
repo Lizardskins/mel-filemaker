@@ -1,0 +1,3 @@
+{"op": "update:layout", "name": "ZZ_ADK_Dashboard", "updateObjects": [{"id": 1, "localStyle": [{"part": "self", "state": "normal", "set": {"color": "#FFFFFF"}}]}, {"id": 2, "bounds": {"left": 300, "top": 10, "width": 110, "height": 30}}]}
+{"op":"update:layout","name":"ZZ_ADK_Dashboard","updateObjects":[{"id":2,"bounds":{"left":360,"top":10,"width":110,"height":30}}]}
+{"op":"update:layout","name":"ZZ_ADK_Dashboard","updateObjects":[{"id":4,"text":"Ticket List"}]}

@@ -1,0 +1,3 @@
+{"op":"read:field","table":"Assets","detail":true}
+{"op":"read:layout","flatten":true,"detail":false}
+{"op":"read:tableOccurrence","detail":true}

@@ -1,0 +1,2 @@
+{"op": "create:valueList", "name": "ZZ_ADK_Status", "type": "custom", "values": ["Open", "In Progress", "Done"]}
+{"op": "create:valueList", "name": "ZZ_ADK_Flags", "type": "custom", "values": ["Flag A", "Flag B"]}

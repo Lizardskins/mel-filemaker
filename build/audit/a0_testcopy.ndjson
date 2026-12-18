@@ -1,0 +1,29 @@
+{"op": "update:fileOptions", "triggers": [{"event": "OnFirstWindowOpen", "script": ""}, {"event": "OnLastWindowClose", "script": ""}]}
+{"op": "create:table", "name": "DevTime"}
+{"op": "create:field", "table": "DevTime", "name": "PrimaryKey", "type": "text", "options": {"primaryKey": true, "autoEnter": {"type": "calc", "calculation": {"text": "Get ( UUID )", "context": "DevTime"}, "prohibitModification": true}}}
+{"op": "create:field", "table": "DevTime", "name": "CreationTimestamp", "type": "timestamp"}
+{"op": "create:field", "table": "DevTime", "name": "CreatedBy", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "ModificationTimestamp", "type": "timestamp"}
+{"op": "create:field", "table": "DevTime", "name": "ModifiedBy", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "StartTS", "type": "timestamp"}
+{"op": "create:field", "table": "DevTime", "name": "EndTS", "type": "timestamp"}
+{"op": "create:field", "table": "DevTime", "name": "WorkCompleted", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "Billable", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "Rate", "type": "number"}
+{"op": "create:field", "table": "DevTime", "name": "FileName", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "DeviceID", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "OverlapHours", "type": "number"}
+{"op": "create:field", "table": "DevTime", "name": "ReadyDate", "type": "date"}
+{"op": "create:field", "table": "DevTime", "name": "PaidDate", "type": "date"}
+{"op": "create:field", "table": "DevTime", "name": "PaymentStartedDate", "type": "date"}
+{"op": "create:field", "table": "DevTime", "name": "PaymentReference", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "PaymentURL", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "FlatAmount", "type": "number"}
+{"op": "create:field", "table": "DevTime", "name": "HostingMonth", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "Discount", "type": "number"}
+{"op": "create:field", "table": "DevTime", "name": "DiscountReason", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "DiscountEntry", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "DiscountReasonEntry", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "OpenFiles", "type": "text"}
+{"op": "create:field", "table": "DevTime", "name": "LastSeenTS", "type": "timestamp"}
+{"op": "create:field", "table": "DevTime", "name": "NoteEntry", "type": "text"}

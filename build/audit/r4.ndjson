@@ -1,0 +1,5 @@
+{"op":"read:script","name":"scriptLog"}
+{"op":"read:script"}
+{"op":"read:layout","name":"Dev Time Discount","detail":true}
+{"op":"read:layout","name":"AuditAPI","detail":true}
+{"op":"read:field","table":"ScriptLog"}

@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(*--username=AIAgent *)",
+      "Bash(*--username AIAgent *)",
+      "Bash(*--username=AIAgent)",
+      "Bash(*--prompt*)",
+      "Bash(*\"op\":\"create:*)",
+      "Bash(*\"op\":\"update:*)",
+      "Bash(*\"op\":\"delete:*)",
+      "Bash(*\"op\":\"rename:*)",
+      "Bash(*\"op\": \"create:*)",
+      "Bash(*\"op\": \"update:*)",
+      "Bash(*\"op\": \"delete:*)",
+      "Bash(*\"op\": \"rename:*)",
+      "Bash(*adk script run*)",
+      "Bash(*adk components apply*)",
+      "Bash(*adk components reconcile*)",
+      "Bash(*adk components remove*)",
+      "Bash(*adk app add*)",
+      "Bash(*--create*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__.*adk-mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"/Users/rileybarlow/Developer/FileMakerDevelopment/adk-project/.claude/hooks/live_guard.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

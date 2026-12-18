@@ -1,0 +1,8 @@
+{"op":"read:fileOptions"}
+{"op":"read:externalDataSource"}
+{"op":"read:table"}
+{"op":"read:field","table":"Tickets","detail":true}
+{"op":"read:tableOccurrence","filter":{"name":"*Audit*"}}
+{"op":"read:tableOccurrence","filter":{"name":"*Dev*"}}
+{"op":"read:script","filter":{"name":"*Dev*"}}
+{"op":"read:script","filter":{"name":"*Audit*"}}

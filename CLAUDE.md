@@ -133,3 +133,11 @@ Issues and specs live as local markdown files under `.scratch/`. See `docs/agent
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+### When to reach for which skill
+
+Claude: at the start of a task, if it matches one of these, say so in one line and use the skill before doing the work.
+
+- **domain-modeling**: a new feature or screen introduces a word we have not named, two words are used for one thing, or you are about to name a table, field or script. Updates `GLOSSARY.md`.
+- **grilling**: before building something big (a new module, a billing or payment change, a layout overhaul). Stress-tests the plan first.
+- **diagnosing-bugs**: something is broken, wrong, or slow.

@@ -22,7 +22,7 @@ _Avoid_: Customer contact, recipient
 
 **Cost Center**:
 A **Client**'s internal accounting bucket, which **Tickets** can be charged to and **Invoices** can name.
-_Avoid_: Profit center
+_Avoid_: Profit center (the older name for the same thing)
 
 ## Equipment
 
@@ -73,7 +73,7 @@ A **Ticket** that measures radiation levels around one or more rooms rather than
 A **Ticket** to design or assess the radiation shielding for a room, tracked through its own progress states.
 
 **Ticket Status**:
-Where a **Ticket** is in its life: Pending, Active, Review, Invoiced, Closed or Canceled.
+Where a **Ticket** is in its life: Active, Invoiced, Closed or Canceled. Pending and Review are legacy statuses that are no longer part of the working vocabulary.
 
 **Travel**:
 Time a **Consultant** spends getting to a **Facility**, charged hourly, as a flat rate, or not at all. A trip covering several **Facilities** can be **Split Travel**.

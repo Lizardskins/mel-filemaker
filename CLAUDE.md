@@ -141,3 +141,7 @@ Claude: at the start of a task, if it matches one of these, say so in one line a
 - **domain-modeling**: a new feature or screen introduces a word we have not named, two words are used for one thing, or you are about to name a table, field or script. Updates `GLOSSARY.md`.
 - **grilling**: before building something big (a new module, a billing or payment change, a layout overhaul). Stress-tests the plan first.
 - **diagnosing-bugs**: something is broken, wrong, or slow.
+
+### Web viewer UI (exploration only)
+
+`docs/web-viewer-guide.md` is a guide for exploring and testing web-viewer UI. It is not a rule that MEL must use web viewers; read it only when a task is about a web viewer.
